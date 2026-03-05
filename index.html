@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VTC Ops - MVP1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                50: '#eef4ff',
+                500: '#3b82f6',
+                700: '#1d4ed8',
+                900: '#0b1f4f'
+              }
+            },
+            boxShadow: {
+              soft: '0 10px 30px rgba(15, 23, 42, 0.08)'
+            }
+          }
+        }
+      };
+    </script>
+  </head>
+  <body class="bg-slate-100 text-slate-700">
+    <div class="min-h-screen lg:grid lg:grid-cols-[260px_1fr]">
+      <aside class="bg-brand-900 text-white p-5">
+        <div class="mb-8">
+          <p class="text-xs uppercase tracking-[0.2em] text-blue-200">Autorimessa</p>
+          <h1 class="text-2xl font-bold">VTC Ops</h1>
+          <p class="text-sm text-blue-100 mt-1">CRM-Oriented • OLR2 Ready</p>
+        </div>
+
+        <nav class="space-y-2 text-sm">
+          <button data-tab="dashboard" class="tab-btn w-full text-left px-3 py-2 rounded-lg bg-white/10">Dashboard</button>
+          <button data-tab="pianificazione" class="tab-btn w-full text-left px-3 py-2 rounded-lg hover:bg-white/10">Pianificazione</button>
+          <button data-tab="fleet" class="tab-btn w-full text-left px-3 py-2 rounded-lg hover:bg-white/10">Fleet View</button>
+          <button data-tab="dispatch" class="tab-btn w-full text-left px-3 py-2 rounded-lg hover:bg-white/10">Dispatch</button>
+          <button data-tab="audit" class="tab-btn w-full text-left px-3 py-2 rounded-lg hover:bg-white/10">Audit & Registro</button>
+        </nav>
+
+        <div class="mt-8 rounded-xl bg-white/10 p-4 text-sm">
+          <p class="font-semibold">Compliance OLR2</p>
+          <p class="text-blue-100 mt-1">Blocco salvataggio attivo su violazioni hard rules.</p>
+        </div>
+      </aside>
+
+      <main class="p-6 lg:p-8 space-y-6">
+        <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div>
+            <p class="text-xs uppercase tracking-[0.2em] text-slate-500">MVP1 Operativo</p>
+            <h2 class="text-3xl font-bold text-slate-900">Gestione Autorimessa VTC</h2>
+          </div>
+          <div class="flex gap-3">
+            <span class="px-3 py-2 rounded-lg bg-emerald-100 text-emerald-700 text-sm font-medium">24h Coverage: 92%</span>
+            <span class="px-3 py-2 rounded-lg bg-amber-100 text-amber-700 text-sm font-medium">Alert OLR2: 1</span>
+          </div>
+        </header>
+
+        <section id="dashboard" class="tab-panel space-y-6">
+          <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <article class="bg-white rounded-2xl shadow-soft p-4">
+              <p class="text-sm text-slate-500">Veicoli attivi</p>
+              <p class="text-3xl font-bold text-slate-900 mt-2">18 / 22</p>
+            </article>
+            <article class="bg-white rounded-2xl shadow-soft p-4">
+              <p class="text-sm text-slate-500">Autisti in servizio</p>
+              <p class="text-3xl font-bold text-slate-900 mt-2">27</p>
+            </article>
+            <article class="bg-white rounded-2xl shadow-soft p-4">
+              <p class="text-sm text-slate-500">Corse oggi</p>
+              <p class="text-3xl font-bold text-slate-900 mt-2">146</p>
+            </article>
+            <article class="bg-white rounded-2xl shadow-soft p-4">
+              <p class="text-sm text-slate-500">Violazioni bloccate</p>
+              <p class="text-3xl font-bold text-rose-600 mt-2">3</p>
+            </article>
+          </div>
+
+          <div class="grid xl:grid-cols-3 gap-4">
+            <article class="xl:col-span-2 bg-white rounded-2xl shadow-soft p-5">
+              <h3 class="text-lg font-semibold text-slate-900">Timeline Operativa Giornaliera</h3>
+              <p class="text-sm text-slate-500 mb-4">Work • Drive • Standby • Break • Rest</p>
+              <div class="space-y-3 text-sm">
+                <div class="grid grid-cols-[120px_1fr] gap-3 items-center">
+                  <span class="font-medium">Driver A</span>
+                  <div class="h-4 rounded-full bg-slate-100 overflow-hidden flex">
+                    <span class="bg-blue-500 w-2/6"></span>
+                    <span class="bg-emerald-500 w-1/4"></span>
+                    <span class="bg-amber-400 w-1/6"></span>
+                    <span class="bg-slate-300 flex-1"></span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-[120px_1fr] gap-3 items-center">
+                  <span class="font-medium">Driver B</span>
+                  <div class="h-4 rounded-full bg-slate-100 overflow-hidden flex">
+                    <span class="bg-blue-500 w-1/4"></span>
+                    <span class="bg-emerald-500 w-1/3"></span>
+                    <span class="bg-amber-400 w-1/6"></span>
+                    <span class="bg-slate-300 flex-1"></span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="bg-white rounded-2xl shadow-soft p-5">
+              <h3 class="text-lg font-semibold text-slate-900">Alert Compliance</h3>
+              <ul class="mt-4 space-y-3 text-sm">
+                <li class="p-3 rounded-lg bg-rose-50 text-rose-700">Guida giornaliera superata: Driver B (+20 min)</li>
+                <li class="p-3 rounded-lg bg-amber-50 text-amber-700">Riposo ridotto usato: Driver E (2/3)</li>
+                <li class="p-3 rounded-lg bg-emerald-50 text-emerald-700">Riposo settimanale conforme: 92%</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section id="pianificazione" class="tab-panel hidden space-y-4">
+          <div class="bg-white rounded-2xl shadow-soft p-5">
+            <h3 class="text-lg font-semibold text-slate-900">Pianificazione Turni Autisti</h3>
+            <p class="text-sm text-slate-500">Generazione turni da disponibilità + regole autorimessa + OLR2.</p>
+            <div class="mt-4 overflow-x-auto">
+              <table class="min-w-full text-sm">
+                <thead>
+                  <tr class="text-left text-slate-500 border-b">
+                    <th class="py-2">Autista</th>
+                    <th class="py-2">Disponibilità</th>
+                    <th class="py-2">Turno</th>
+                    <th class="py-2">Stato</th>
+                  </tr>
+                </thead>
+                <tbody id="shift-table" class="divide-y">
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="fleet" class="tab-panel hidden space-y-4">
+          <div class="bg-white rounded-2xl shadow-soft p-5">
+            <h3 class="text-lg font-semibold text-slate-900">Fleet View</h3>
+            <p class="text-sm text-slate-500">Assegnazione autista → veicolo con buffer cambio.</p>
+            <div id="fleet-grid" class="mt-4 grid md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+          </div>
+        </section>
+
+        <section id="dispatch" class="tab-panel hidden space-y-4">
+          <div class="bg-white rounded-2xl shadow-soft p-5">
+            <h3 class="text-lg font-semibold text-slate-900">Nuova Corsa</h3>
+            <p class="text-sm text-slate-500">La corsa viene salvata solo se esistono turno + assignment + compliance.</p>
+
+            <form id="dispatch-form" class="mt-4 grid md:grid-cols-2 gap-4 text-sm">
+              <label class="space-y-1">Cliente
+                <input name="cliente" required class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+              </label>
+              <label class="space-y-1">Autista
+                <select name="driver" class="w-full rounded-lg border border-slate-300 px-3 py-2"></select>
+              </label>
+              <label class="space-y-1">Veicolo
+                <select name="vehicle" class="w-full rounded-lg border border-slate-300 px-3 py-2"></select>
+              </label>
+              <label class="space-y-1">Pickup (ISO datetime)
+                <input type="datetime-local" name="pickup" required class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+              </label>
+              <label class="space-y-1 md:col-span-2">Percorso
+                <input name="route" required placeholder="Milano Centrale → Malpensa" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+              </label>
+              <label class="space-y-1">Durata stimata (min)
+                <input name="duration" type="number" min="10" value="45" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+              </label>
+              <label class="space-y-1">Buffer operativo (min)
+                <input name="buffer" type="number" min="0" value="15" class="w-full rounded-lg border border-slate-300 px-3 py-2" />
+              </label>
+              <div class="md:col-span-2 flex items-center gap-3">
+                <button class="px-4 py-2 rounded-lg bg-brand-700 text-white font-medium" type="submit">Valida e salva corsa</button>
+                <p id="dispatch-message" class="text-sm"></p>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section id="audit" class="tab-panel hidden space-y-4">
+          <div class="bg-white rounded-2xl shadow-soft p-5">
+            <div class="flex justify-between items-center">
+              <h3 class="text-lg font-semibold text-slate-900">Audit e Registro Legale</h3>
+              <div class="space-x-2">
+                <button class="px-3 py-2 rounded-lg bg-slate-200 text-slate-700 text-sm">Export CSV</button>
+                <button class="px-3 py-2 rounded-lg bg-slate-900 text-white text-sm">Export PDF</button>
+              </div>
+            </div>
+            <ul id="audit-log" class="mt-4 space-y-3 text-sm"></ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
